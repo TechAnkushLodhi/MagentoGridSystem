@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+     <preference for="Echo\Product\Api\Data\CustomformInterface" type="Echo\Product\Model\EchoProduct" />
+	<preference for="Echo\Product\Api\CustomformRepositoryInterface" type="Echo\Product\Model\CustomFormDataRepository" />
+	<virtualType name="CustomformGridDataProvider" type="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider">
+        <arguments>
+            <argument name="collection" xsi:type="object" shared="false">Echo\Product\Model\ResourceModel\EchoProduct\Collection</argument>
+        </arguments>
+    </virtualType>
+	<type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="echo_product_listing_data_source" xsi:type="string">Echo\Product\Model\ResourceModel\EchoProduct\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+     <type name="Echo\Product\Model\ResourceModel\EchoProduct\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">echo_product</argument>
+            <argument name="eventPrefix" xsi:type="string">echo_form_collection</argument>
+            <argument name="eventObject" xsi:type="string">echo_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Echo\Product\Model\ResourceModel\EchoProduct</argument>
+        </arguments>
+    </type>
+
+     <type name="Magento\Framework\Model\Entity\RepositoryFactory">
+        <arguments>
+            <argument name="entities" xsi:type="array">
+                <item name="Echo\Product\Api\Data\CustomformInterface" xsi:type="string">Echo\Product\Api\CustomformRepositoryInterface</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

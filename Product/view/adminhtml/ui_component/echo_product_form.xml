@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    
+    <!-- Main Form Arguments -->
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">echo_product_form.echo_product_data_source</item>
+        </item>
+         <item name="deps" xsi:type="array">
+            <item name="dep" xsi:type="string">CustomContect_customform/js/custom-email-validation</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Echo Product Information</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+
+    <!-- Form Settings -->
+    <settings>
+        <buttons>
+            <button name="save" class="Echo\Product\Block\Adminhtml\EchoProduct\Edit\SaveButton"/>
+            <button name="save_and_continue" class="Echo\Product\Block\Adminhtml\EchoProduct\Edit\SaveAndContinueButton"/>
+            <button name="delete" class="Echo\Product\Block\Adminhtml\EchoProduct\Edit\DeleteButton"/>
+            <button name="back" class="Echo\Product\Block\Adminhtml\EchoProduct\Edit\BackButton"/>
+            <button name="reset" class="Echo\Product\Block\Adminhtml\EchoProduct\Edit\ResetButton"/>
+        </buttons>
+        <namespace>echo_product_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>echo_product_form.echo_product_data_source</dep>
+        </deps>
+    </settings>
+
+    <!-- Data Source -->
+    <dataSource name="echo_product_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="echo_product/product/save"/>
+        </settings>
+        <dataProvider class="Echo\Product\Model\EchoProduct\DataProvider" name="echo_product_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <!-- Fieldset -->
+    <fieldset name="general">
+        <settings>
+             <collapsible>false</collapsible>
+            <label translate="true">General Information</label>
+        </settings>
+        <!-- Status -->
+        <field name="status" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">echo_product_data_source</item>
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Enable Product</label>
+                <dataScope>data.status</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+
+        <!-- Hidden ID Field -->
+        <field name="id" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">echo_product_data_source</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <visible>false</visible>
+                <dataScope>data.id</dataScope>
+            </settings>
+        </field>
+
+        <!-- Product ID -->
+        <field name="product_id" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">echo_product_data_source</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Product ID</label>
+                <dataScope>data.product_id</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                     <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+
+        <!-- Name -->
+        <field name="name" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">echo_product_data_source</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Product Name</label>
+                <dataScope>data.name</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+
+        
+
+        <!-- Note -->
+        <field name="note" formElement="textarea">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">echo_product_data_source</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Note</label>
+                <dataScope>data.note</dataScope>
+            </settings>
+        </field>
+    </fieldset>
+</form>

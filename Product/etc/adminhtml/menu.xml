@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Menu/etc/menu.xsd">
+    <menu>
+        <add id="Echo_Product::echo" title="ECHO" module="Echo_Product" sortOrder="60"  resource="Echo_Product::echo"/>
+        <add id="Echo_Product::product" title="Product" module="Echo_Product" sortOrder="10" parent="Echo_Product::echo" action="echo_product/product/index" resource="Echo_Product::product"/>
+    </menu>
+</config>
